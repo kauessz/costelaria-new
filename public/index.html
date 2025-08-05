@@ -1,96 +1,188 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cardápio - Costelaria</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - Costelaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Link para o seu ficheiro CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="antialiased">
-  <div class="container mx-auto p-4 sm:p-8 max-w-3xl">
-    <!-- Header -->
-    <header class="text-center mb-12">
-      <a href="https://www.instagram.com/costelaria/" target="_blank">
-        <img src="assets/logo2.png" alt="Logo da Costelaria" class="mx-auto mb-6 w-32 h-32 sm:w-40 sm:h-40 object-contain" onerror="this.src='https://placehold.co/160x160/1a1a1a/c58d5f?text=Costelaria';">
-      </a>
-      <h1 class="font-title text-4xl sm:text-5xl font-bold brand-color tracking-wider">COSTELARIA</h1>
-      <p class="text-gray-400 mt-2 text-sm sm:text-base">Especialistas em carnes defumadas</p>
+
+    <!-- Header com Área do Cliente -->
+    <header class="absolute top-0 right-0 p-4 sm:p-6 z-20">
+        <div id="user-area">
+            <!-- Logged out state -->
+            <a href="cliente.html" id="login-link" class="flex items-center gap-2 text-gray-400 hover:text-brand-color transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span class="text-sm font-medium">Área do Cliente</span>
+            </a>
+            <!-- Logged in state -->
+            <div id="user-info" class="hidden items-center gap-3">
+                <span id="user-name" class="text-sm text-white"></span>
+                <button id="logout-button" class="text-gray-400 hover:text-white" title="Sair">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Status Loja -->
-    <div id="store-closed-message" class="hidden p-4 mb-8 text-center bg-red-900/30 border border-red-700/50 rounded-lg">
-      <p class="font-semibold text-red-300">Pedidos Encerrados</p>
-      <p class="text-sm text-red-400 mt-1">No momento não estamos aceitando novos pedidos.</p>
-    </div>
-
-    <!-- Menu -->
-    <main>
-      <h2 class="font-title text-3xl brand-color text-center mb-8">Carnes Defumadas</h2>
-      <div id="menu-items-container" class="space-y-12"></div>
-      <p class="text-center text-gray-400 text-sm mt-8">*Toda encomenda de carne acompanha <span class="font-semibold brand-color">cebolete e farofa</span>.</p>
-    </main>
-
-    <!-- Acompanhamentos -->
-    <section class="mt-12">
-      <h2 class="font-title text-3xl brand-color text-center mb-6">Acompanhamentos</h2>
-      <div id="accompaniments-container" class="space-y-8"></div>
-    </section>
-
-    <!-- Rodapé -->
-    <footer class="text-center mt-12 space-y-4">
-      <p class="text-gray-500 text-sm">Cardápio sujeito a alterações sem aviso prévio.</p>
-      <a href="https://www.instagram.com/costelaria/" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-color">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-          <path d="M8 0C5.829 0..."/>
-        </svg>
-        <span class="text-sm">Visite nosso instagram.</span>
-      </a>
-      <a href="admin.html" class="block text-xs text-gray-700 hover:text-gray-500 mt-2" target="_blank">Admin</a>
-    </footer>
-  </div>
-
-  <!-- Carrinho -->
-  <div id="cart-container" class="fixed right-0 top-0 w-96 h-full bg-[#1f1f1f] border-l border-gray-800 shadow-2xl hidden flex-col z-50">
-    <div class="p-4 border-b border-gray-700 flex justify-between items-center">
-      <h2 class="font-title text-2xl brand-color">Meu Pedido</h2>
-      <button onclick="toggleCart(false)" class="text-gray-400 hover:text-white">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-    </div>
-    <div class="flex-grow overflow-y-auto">
-      <div class="p-6">
-        <div id="empty-cart-message" class="text-center py-10">
-          <svg class="mx-auto h-12 w-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2..."/></svg>
-          <h3 class="mt-2 text-lg font-medium text-white">Seu carrinho está vazio</h3>
-          <p class="mt-1 text-sm text-gray-400">Adicione itens do cardápio para começar.</p>
+    <div class="container mx-auto p-4 sm:p-8 max-w-3xl">
+        <!-- Header -->
+        <header class="text-center mb-12 pt-16">
+            <a href="https://www.instagram.com/costelaria/" target="_blank" rel="noopener noreferrer" title="Visite nosso Instagram">
+                <img src="assets/logo2.png" alt="Logo da Costelaria" class="mx-auto mb-6 w-32 h-32 sm:w-40 sm:h-40 object-contain transition-transform duration-300 hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/160x160/1a1a1a/c58d5f?text=Costelaria';">
+            </a>
+            <h1 class="font-title text-4xl sm:text-5xl font-bold brand-color tracking-wider">COSTELARIA</h1>
+            <p class="text-gray-400 mt-2 text-sm sm:text-base">Especialistas em carnes defumadas</p>
+        </header>
+        
+        <!-- Store Status Message -->
+        <div id="store-closed-message" class="hidden p-4 mb-8 text-center bg-red-900/30 border border-red-700/50 rounded-lg">
+            <p class="font-semibold text-red-300">Pedidos Encerrados</p>
+            <p class="text-sm text-red-400 mt-1">No momento não estamos aceitando novos pedidos. Agradecemos a compreensão!</p>
         </div>
-        <div id="cart-items" class="space-y-4"></div>
-      </div>
-      <div id="cart-footer" class="p-6 border-t border-gray-700 bg-gray-800/20" style="display: none;">
-        <div class="text-right">
-          <p class="text-xl font-semibold">Total Estimado: <span id="cart-total" class="brand-color">R$ 0,00</span></p>
-          <button onclick="saveAndSendOrder()" class="mt-4 bg-green-600 text-white font-bold px-6 py-3 rounded-md hover:bg-green-700 w-full">Finalizar e Enviar para WhatsApp</button>
+
+        <!-- Menu Section -->
+        <main>
+            <h2 class="font-title text-3xl brand-color text-center mb-8">Carnes Defumadas</h2>
+            <div id="menu-items-container" class="space-y-12"></div>
+             <p class="text-center text-gray-400 text-sm mt-8">*Toda encomenda de carne acompanha <span class="font-semibold brand-color">cebolete e farofa</span>.</p>
+        </main>
+
+        <!-- Accompaniments Section -->
+        <section class="mt-12">
+            <h2 class="font-title text-3xl brand-color text-center mb-6">Acompanhamentos</h2>
+            <div id="accompaniments-container" class="space-y-8"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 space-y-4">
+            <p class="text-gray-500 text-sm">Cardápio sujeito a alterações sem aviso prévio.</p>
+            <a href="https://www.instagram.com/costelaria/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-color transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.942a3.916 3.916 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.282.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.231 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047h.001z"/><path d="M8 4.602c-1.881 0-3.4 1.52-3.4 3.4s1.519 3.4 3.4 3.4 3.4-1.52 3.4-3.4-1.519-3.4-3.4-3.4zm0 5.4a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/><path d="M12.632 3.76a.96.96 0 1 1-1.92 0 .96.96 0 0 1 1.92 0z"/></svg>
+                <span class="text-sm">Visite nosso instagram.</span>
+            </a>
+            <a href="admin.html" class="block text-xs text-gray-700 hover:text-gray-500 mt-2" target="_blank">Admin</a>
+        </footer>
+    </div>
+    
+    <!-- Floating Cart -->
+    <div id="cart-container">
+        <div class="p-4 border-b border-gray-700 flex justify-between items-center flex-shrink-0 bg-[#1f1f1f]">
+            <h2 class="font-title text-2xl brand-color">Meu Pedido</h2>
+            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-700 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
         </div>
-      </div>
+        <div class="flex-grow overflow-y-auto">
+            <div class="p-6">
+                <div id="empty-cart-message" class="text-center py-10">
+                    <svg class="mx-auto h-12 w-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    <h3 class="mt-2 text-lg font-medium text-white">Seu carrinho está vazio</h3>
+                    <p class="mt-1 text-sm text-gray-400">Adicione itens do cardápio para começar.</p>
+                </div>
+                <div id="cart-items" class="space-y-4"></div>
+            </div>
+            <div id="cart-footer" class="p-6 border-t border-gray-700 bg-gray-800/20" style="display: none;">
+                 <div class="space-y-4 mb-6">
+                    <h3 class="font-semibold text-lg text-white mb-3 text-left">Agendar Retirada</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="flex items-center gap-2 p-3 bg-gray-800 rounded-md cursor-pointer"><input type="radio" name="day" value="Sábado" onchange="updateDeliveryTimes()" class="w-4 h-4 text-brand-color bg-gray-700 border-gray-600 focus:ring-brand-color"><span>Sábado</span></label>
+                        <label class="flex items-center gap-2 p-3 bg-gray-800 rounded-md cursor-pointer"><input type="radio" name="day" value="Domingo" onchange="updateDeliveryTimes()" class="w-4 h-4 text-brand-color bg-gray-700 border-gray-600 focus:ring-brand-color"><span>Domingo</span></label>
+                    </div>
+                    <div>
+                        <label for="delivery-time" class="block text-sm font-medium text-gray-300 mb-1">Horário</label>
+                        <select id="delivery-time" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-brand-color focus:border-brand-color block w-full p-2.5" disabled>
+                            <option value="">Selecione um dia</option>
+                        </select>
+                    </div>
+                </div>
+                 <div class="space-y-4 mb-6">
+                    <div>
+                        <label for="customer-name" class="block text-sm font-medium text-gray-300 mb-1">Nome Completo</label>
+                        <input type="text" id="customer-name" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-brand-color focus:border-brand-color block w-full p-2.5" placeholder="Seu nome" required>
+                    </div>
+                    <div>
+                        <label for="customer-phone" class="block text-sm font-medium text-gray-300 mb-1">Telefone (WhatsApp)</label>
+                        <input type="tel" id="customer-phone" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-brand-color focus:border-brand-color block w-full p-2.5" placeholder="(XX) XXXXX-XXXX" required>
+                    </div>
+                    <!-- Account Creation Toggle -->
+                    <div id="account-toggle-container" class="mt-4">
+                        <label for="create-account-toggle" class="flex items-center cursor-pointer">
+                            <input id="create-account-toggle" type="checkbox" class="w-4 h-4 text-brand-color bg-gray-700 border-gray-600 rounded focus:ring-brand-color">
+                            <span class="ml-2 text-sm text-gray-300">Criar conta para ver histórico de pedidos</span>
+                        </label>
+                    </div>
+
+                    <!-- Account Fields (hidden by default) -->
+                    <div id="account-fields" class="hidden space-y-4 mt-4">
+                        <div>
+                            <label for="customer-email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="customer-email" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-brand-color focus:border-brand-color block w-full p-2.5" placeholder="seuemail@exemplo.com">
+                        </div>
+                        <div>
+                            <label for="customer-password" class="block text-sm font-medium text-gray-300 mb-1">Senha (mínimo 6 caracteres)</label>
+                            <input type="password" id="customer-password" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-brand-color focus:border-brand-color block w-full p-2.5">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 bg-blue-900/20 border border-blue-700/50 rounded-lg text-center mb-6">
+                    <p class="font-semibold text-blue-300">Retirada no Local</p>
+                    <p class="text-sm text-blue-400 mt-1">Para combinar entregas, por favor, finalize o pedido e converse conosco no WhatsApp.</p>
+                </div>
+                <div class="flex items-start mb-6">
+                    <div class="flex items-center h-5">
+                        <input id="lgpd-consent" type="checkbox" value="" class="w-4 h-4 border border-gray-600 rounded bg-gray-700 focus:ring-3 focus:ring-brand-color">
+                    </div>
+                    <label for="lgpd-consent" class="ml-2 text-sm font-medium text-gray-400">Concordo em fornecer meus dados para que a Costelaria possa entrar em contato sobre meu pedido.</label>
+                </div>
+                <div class="text-right">
+                    <p class="text-xl font-semibold">Total Estimado: <span id="cart-total" class="brand-color">R$ 0,00</span></p>
+                    <button onclick="saveAndSendOrder()" class="mt-4 bg-green-600 text-white font-bold px-6 py-3 rounded-md hover:bg-green-700 transition-colors w-full">
+                        Finalizar e Enviar para WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- Botão flutuante carrinho -->
-  <button id="cart-toggle-button" onclick="toggleCart()" class="fixed bottom-5 right-5 bg-brand-color text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center z-50">
-    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5..."/></svg>
-    <span id="cart-item-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center border-2 border-gray-800">0</span>
-  </button>
+    <!-- Floating Cart Toggle Button -->
+    <button id="cart-toggle-button" onclick="toggleCart()" class="fixed bottom-5 right-5 bg-brand-color text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center z-[1001] transform hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <span id="cart-item-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center border-2 border-gray-800">0</span>
+    </button>
 
-  <!-- Modal de alerta -->
-  <div id="warning-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
-    <div class="bg-gray-800 rounded-lg p-6 max-w-sm text-center shadow-2xl border border-gray-700">
-      <p id="modal-message" class="text-white mb-4">Mensagem</p>
-      <button onclick="closeModal()" class="bg-brand-color text-white px-5 py-2 rounded-md hover:bg-brand-color/80">OK</button>
+
+    <!-- Modal for warnings -->
+    <div id="warning-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-lg p-6 max-w-sm text-center shadow-2xl border border-gray-700">
+            <p id="modal-message" class="text-white mb-4">Message here.</p>
+            <button onclick="closeModal()" class="bg-brand-color text-white px-5 py-2 rounded-md hover:bg-brand-color/80 transition-colors">OK</button>
+        </div>
     </div>
-  </div>
 
-  <script type="module" src="js/main.js"></script>
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-lg p-4 max-w-lg w-full relative">
+            <button onclick="closeImageModal()" class="absolute top-2 right-2 text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-700 transition-colors">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <img id="modal-image" src="" alt="Imagem do prato" class="w-full h-64 object-contain rounded-md mb-4">
+            <h3 id="modal-item-name" class="text-2xl font-semibold text-white">Nome do Item</h3>
+            <p id="modal-item-price" class="text-lg brand-color"></p>
+            <div id="modal-add-button-container" class="mt-4">
+                <!-- Button will be inserted here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="js/firebase-init.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
